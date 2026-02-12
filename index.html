@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Valentine ❤️</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff6b81, #ff4757);
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+            color: white;
+        }
+
+        .content {
+            position: absolute;
+            top: 25%;
+            width: 100%;
+            text-align: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            position: absolute;
+        }
+
+        #yesBtn {
+            background-color: #2ed573;
+            color: white;
+            left: 40%;
+            top: 60%;
+        }
+
+        #noBtn {
+            background-color: #57606f;
+            color: white;
+            left: 55%;
+            top: 60%;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="content">
+    <h1>Hi Jindel my love ❤️</h1>
+    <h2>Will you be my Valentine?</h2>
+</div>
+
+<button id="yesBtn" onclick="sayYes()">Yes 💕</button>
+<button id="noBtn" onclick="handleNo()">No 😅</button>
+
+<script>
+    let yesSize = 1;
+    let noSize = 1;
+
+    function handleNo() {
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+
+        // Shrink No button
+        noSize -= 0.15;
+        if (noSize <= 0.2) {
+            noBtn.style.display = "none";
+        } else {
+            noBtn.style.transform = "scale(" + noSize + ")";
+        }
+
+        // Grow Yes button
+        yesSize += 0.25;
+        yesBtn.style.transform = "scale(" + yesSize + ")";
+
+        // Move No button randomly
+        const maxX = window.innerWidth - 100;
+        const maxY = window.innerHeight - 50;
+
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    }
+
+    function sayYes() {
+        startConfetti();
+
+        setTimeout(() => {
+            document.body.innerHTML = `
+                <div style="
+                    display:flex;
+                    justify-content:center;
+                    align-items:center;
+                    height:100vh;
+                    background:#ff4757;
+                    color:white;
+                    font-family:Arial;
+                    text-align:center;
+                ">
+                    <div>
+                        <h1>YAAAAAY ❤️</h1>
+                        <p>THANK YOUUUUU<br>I love you BBBB😘</p>
+                        <h3>hehe</h3>
+                    </div>
+                </div>
+            `;
+        }, 2000);
+    }
+
+    // CONFETTI
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let pieces = [];
+
+    function randomColor() {
+        const colors = ["#ff4757", "#2ed573", "#1e90ff", "#ffa502", "#eccc68"];
+        return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function startConfetti() {
+        for (let i = 0; i < 150; i++) {
+            pieces.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                size: Math.random() * 8 + 4,
+                speed: Math.random() * 3 + 2,
+                color: randomColor()
+            });
+        }
+        animateConfetti();
+    }
+
+    function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(p => {
+            p.y += p.speed;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+        });
+
+        requestAnimationFrame(animateConfetti);
+    }
+</script>
+
+</body>
+</html>
